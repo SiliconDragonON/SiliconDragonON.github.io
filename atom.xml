@@ -10,7 +10,25 @@
   <rights>All rights reserved 2026, SiliconDragonON</rights>
   <subtitle>记录学习、技术与生活</subtitle>
   <title>wenyangblog</title>
-  <updated>2026-12-28T14:00:22.851Z</updated>
+  <updated>2026-12-28T14:48:05.390Z</updated>
+  <entry>
+    <author>
+      <name>SiliconDragonON</name>
+    </author>
+    <category term="博客" scheme="https://silicondragonon.github.io/categories/%E5%8D%9A%E5%AE%A2/"/>
+    <category term="测试" scheme="https://silicondragonon.github.io/categories/%E5%8D%9A%E5%AE%A2/%E6%B5%8B%E8%AF%95/"/>
+    <content>
+      <![CDATA[<p>这是一个测试</p>]]>
+    </content>
+    <id>https://silicondragonon.github.io/2026/12/28/test/</id>
+    <link href="https://silicondragonon.github.io/2026/12/28/test/"/>
+    <published>2026-12-28T14:47:18.000Z</published>
+    <summary>
+      <![CDATA[<p>这是一个测试</p>]]>
+    </summary>
+    <title>测试</title>
+    <updated>2026-12-28T14:48:05.390Z</updated>
+  </entry>
   <entry>
     <author>
       <name>SiliconDragonON</name>

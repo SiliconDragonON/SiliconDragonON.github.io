@@ -4,6 +4,27 @@
   
     
     <entry>
+      <title>测试</title>
+      <link href="/2026/12/28/test/"/>
+      <url>/2026/12/28/test/</url>
+      
+        <content type="html"><![CDATA[<p>这是一个测试</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 博客 </category>
+          
+          <category> 测试 </category>
+          
+      </categories>
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>Arduino UNO R3 红外遥控舵机按压墙壁开关实验笔记</title>
       <link href="/2026/06/23/arduino_uno_ir_servo_switch_notes/"/>
       <url>/2026/06/23/arduino_uno_ir_servo_switch_notes/</url>
