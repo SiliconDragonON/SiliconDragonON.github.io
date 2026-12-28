@@ -42,6 +42,8 @@ run-hexo.cmd                Windows 下运行 Hexo 的辅助脚本
 new-post.cmd                双击/命令行创建新文章
 preview-blog.cmd            本地预览脚本
 push-and-deploy.cmd         自动提交源码并部署网站
+blog-admin.cmd              双击打开文章管理面板
+tools/blog-admin/           文章管理面板程序
 ```
 
 ## 本地预览网站
@@ -216,6 +218,29 @@ cd F:\website
 3. hexo deploy，把静态网页推送到 main 分支
 4. 如果 deploy 网络失败，会尝试直接推送 .deploy_git 到 main 分支
 ```
+
+## 使用文章管理面板
+
+项目内置了一个本地网页管理面板，用来集成新建、编辑、删除文章，以及一键生成和部署，省去手敲命令。
+
+双击：
+
+```powershell
+.\blog-admin.cmd
+```
+
+它会自动打开浏览器到 `http://127.0.0.1:3080`，在该页面可以：
+
+```text
+列表     查看所有文章
+新建     填写标题、分类、标签、正文，保存为 .md
+编辑     修改已有文章的元信息与正文
+删除     删除文章
+生成     执行 hexo generate
+部署     执行 hexo deploy，发布到 GitHub Pages
+```
+
+面板只监听本机（127.0.0.1），不会暴露到内网。程序位于 `tools/blog-admin/`，关闭命令行窗口即可停止面板。
 
 ## 修改网站界面
 
