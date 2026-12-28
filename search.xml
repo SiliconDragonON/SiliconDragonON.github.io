@@ -4,6 +4,31 @@
   
     
     <entry>
+      <title>网站功能测试</title>
+      <link href="/2026/12/28/site-test/"/>
+      <url>/2026/12/28/site-test/</url>
+      
+        <content type="html"><![CDATA[<p>这是一篇用于测试网站发布流程的临时文章，用来验证 Hexo 生成、源码提交和 GitHub Pages 部署是否正常。</p><p>如果线上能正常看到这篇文章，说明整个发布流程是通的。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 笔记 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 测试 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>51单片机学习笔记教程</title>
       <link href="/2026/05/31/51_start/"/>
       <url>/2026/05/31/51_start/</url>
