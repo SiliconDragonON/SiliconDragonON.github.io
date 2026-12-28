@@ -1,10 +1,9 @@
 ---
-title: 51单片机学习笔记教程
-date: 2026-5-31 22:48:00
+title: Arduino UNO R3 红外遥控舵机按压墙壁开关实验笔记
+date: 2026-06-23 00:00:00
 tags:
   - Arduino
   - 单片机
-  - vibe coding
   - C
 categories:
   - 博客

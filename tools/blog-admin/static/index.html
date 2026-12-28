@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wenyangblog 管理面板</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>wenyangblog</h1>
+      <span>文章管理面板</span>
+    </div>
+    <div class="actions">
+      <button id="btn-build" class="btn">🔨 生成站点</button>
+      <button id="btn-deploy" class="btn btn-primary">🚀 部署发布</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>文章列表</h2>
+        <button id="btn-new" class="btn btn-primary btn-sm">＋ 新建</button>
+      </div>
+      <ul id="post-list" class="post-list"></ul>
+    </aside>
+
+    <section class="editor">
+      <div id="editor-empty" class="empty">从左侧选择一篇文章，或点击「新建」开始写作。</div>
+      <form id="editor-form" class="editor-form" style="display:none">
+        <div class="field">
+          <label>文件名（slug，英文）</label>
+          <input id="f-slug" type="text" placeholder="例如 arduino_ir_notes">
+        </div>
+        <div class="field">
+          <label>标题</label>
+          <input id="f-title" type="text" placeholder="文章标题">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>日期</label>
+            <input id="f-date" type="text" placeholder="YYYY-MM-DD HH:mm:ss">
+          </div>
+          <div class="field">
+            <label>分类（逗号分隔）</label>
+            <input id="f-categories" type="text" placeholder="博客, 单片机">
+          </div>
+        </div>
+        <div class="field">
+          <label>标签（逗号分隔）</label>
+          <input id="f-tags" type="text" placeholder="单片机, C">
+        </div>
+        <div class="field">
+          <label>正文（Markdown）</label>
+          <textarea id="f-content" rows="18" placeholder="Markdown 正文..."></textarea>
+        </div>
+        <div class="editor-actions">
+          <button type="submit" class="btn btn-primary" id="btn-save">💾 保存</button>
+          <button type="button" class="btn btn-danger" id="btn-delete" style="display:none">🗑 删除</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <section class="console" id="console" style="display:none">
+    <div class="console-head">
+      <h2>运行输出</h2>
+      <button id="btn-close-console" class="btn btn-sm">关闭</button>
+    </div>
+    <pre id="console-output"></pre>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

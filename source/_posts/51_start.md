@@ -1,8 +1,7 @@
 ---
 title: 51单片机学习笔记教程
-date: 2026-5-31 22:48:00
+date: 2026-05-31 22:48:00
 tags:
-  - 51MCU
   - 单片机
   - C
 categories:
@@ -51,7 +50,7 @@ categories:
 
 | 8051 微架构                                                  | 存储器层次                                                   | 操作系统中的进程状态                                         | FPGA 逻辑块                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Intel_8051_arch.svg" alt="Intel 8051 micro architecture" width="210"> | ![5fb269f3-1d59-439f-bfcf-75f2c94f08de](C:\Users\Administrator\Pictures\5fb269f3-1d59-439f-bfcf-75f2c94f08de.png) | ![image-20260522142552369](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20260522142552369.png) | <img src="https://upload.wikimedia.org/wikipedia/commons/2/28/FPGA_cells-in-block_example.png" alt="FPGA logic cells in a logic block" width="210"> |
+| <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Intel_8051_arch.svg" alt="Intel 8051 micro architecture" width="210"> | （示意图缺失） | ![进程状态图](/img/posts/51/image-20260522142552369.png) | <img src="https://upload.wikimedia.org/wikipedia/commons/2/28/FPGA_cells-in-block_example.png" alt="FPGA logic cells in a logic block" width="210"> |
 
 ---
 
@@ -1583,10 +1582,6 @@ PWM 信号 + 低通滤波器 → 模拟输出（利用占空比的积分平均�
 1. **大功率器件直接驱动：** MOS 管或达林顿管
 2. **H 桥驱动电路：** 可实现正反转和调速
 
-
-1. **大功率器件直接驱动：** MOS 管或达林顿管
-2. **H 桥驱动电路：** 可实现正反转和调速
-
 ### 13.3 PWM（脉冲宽度调制）
 
 在具有惯性的系统中，通过调节脉冲宽度等效获取所需的模拟参数。常用于电机调速、开关电源等。
@@ -1734,7 +1729,7 @@ BCD = DEC / 10 * 16 + DEC % 10
 
 ### 16.1 存储器的本质模型
 
-![image-20260522143459858](C:\Users\Administrator\AppData\Roaming\Typora\typora-user-images\image-20260522143459858.png)
+![存储器体系示意图](/img/posts/51/image-20260522143459858.png)
 
 **存储器层次结构（Memory Hierarchy）：**
 

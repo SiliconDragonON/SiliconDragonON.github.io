@@ -94,3 +94,54 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== 排版美化 ===== */
+#site-title {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.post-content {
+  line-height: 1.85;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* 文本选中 */
+::selection {
+  background: rgba(18, 183, 245, 0.28);
+}
+
+/* 文章卡片悬浮微调 */
+.recent-post-item {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recent-post-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(23, 32, 51, 0.1);
+}
+
+/* ===== 暗色模式微调 ===== */
+[data-theme='dark'] .contact-card {
+  background: rgba(30, 38, 54, 0.9);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #e6e6e6;
+}
+
+[data-theme='dark'] .contact-card em {
+  color: #a9b2bf;
+}
+
+[data-theme='dark'] #aside-content .card-info .author-info__description {
+  color: #d8dbe0;
+}
+
+[data-theme='dark'] .recent-post-item:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
