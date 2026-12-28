@@ -21,6 +21,28 @@ const PUBLIC_DIR = path.join(__dirname, 'static');
 const HEXO_BIN = path.join(ROOT, 'node_modules', 'hexo', 'bin', 'hexo');
 const NODE_EXE = path.join(ROOT, '.tools', 'node-v24.16.0-win-x64', 'node.exe');
 
+// 面板通过双击 .cmd 启动时，Windows 默认 PATH 可能不含 git，而部署需要 git。
+// 这里显式定位 git 并加入 PATH，保证「部署发布」按钮可用。
+const GIT_DIR = (() => {
+  const candidates = [
+    'C:\\Program Files\\Git\\cmd',
+    'C:\\Program Files\\Git\\bin',
+    'C:\\Program Files (x86)\\Git\\cmd',
+    'C:\\Program Files (x86)\\Git\\bin'
+  ];
+  for (const d of candidates) {
+    if (fs.existsSync(path.join(d, 'git.exe'))) return d;
+  }
+  return null;
+})();
+
+if (GIT_DIR) {
+  const parts = (process.env.PATH || '').split(path.delimiter);
+  if (!parts.includes(GIT_DIR)) {
+    process.env.PATH = GIT_DIR + path.delimiter + process.env.PATH;
+  }
+}
+
 // ---------- 工具函数 ----------
 
 function toArray(v) {
