@@ -257,6 +257,17 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.log('');
+    console.log(`端口 ${PORT} 已被占用，管理面板可能已经在运行。`);
+    console.log(`请直接访问 http://${HOST}:${PORT}，或先关闭占用该端口的程序后再启动。`);
+  } else {
+    console.log('服务启动失败：' + (err.message || err));
+  }
+  process.exit(1);
+});
+
 server.listen(PORT, HOST, () => {
   console.log(`wenyangblog 管理面板已启动：http://${HOST}:${PORT}`);
   console.log('按 Ctrl+C 停止服务。');
