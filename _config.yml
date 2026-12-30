@@ -103,7 +103,7 @@ theme: butterfly
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: git
-  repo: https://github.com/SiliconDragonON/SiliconDragonON.github.io.git
+  repo: git@github.com:SiliconDragonON/SiliconDragonON.github.io.git
   branch: main
 
 # Local search data for Butterfly.
