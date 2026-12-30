@@ -17,6 +17,7 @@ const PORT = 3080;
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const POSTS_DIR = path.join(ROOT, 'source', '_posts');
+const DRAFTS_DIR = path.join(ROOT, 'source', '_drafts');
 const PUBLIC_DIR = path.join(__dirname, 'static');
 const HEXO_BIN = path.join(ROOT, 'node_modules', 'hexo', 'bin', 'hexo');
 const NODE_EXE = path.join(ROOT, '.tools', 'node-v24.16.0-win-x64', 'node.exe');
@@ -42,6 +43,8 @@ if (GIT_DIR) {
     process.env.PATH = GIT_DIR + path.delimiter + process.env.PATH;
   }
 }
+
+ensureDraftsDir();
 
 // ---------- 工具函数 ----------
 
@@ -106,31 +109,52 @@ function sanitizeSlug(slug) {
 
 // ---------- 文章 CRUD ----------
 
-function postFile(slug) {
-  return path.join(POSTS_DIR, slug + '.md');
+// 私密文章放在 Hexo 草稿目录 _drafts。Hexo 默认 render_drafts:false，
+// 草稿不会进入生成的站点，也就不会被部署到线上，互联网访客无法看到。
+function ensureDraftsDir() {
+  if (!fs.existsSync(DRAFTS_DIR)) fs.mkdirSync(DRAFTS_DIR, { recursive: true });
+}
+
+function resolvePostFile(slug) {
+  const pub = path.join(POSTS_DIR, slug + '.md');
+  if (fs.existsSync(pub)) return { file: pub, isDraft: false };
+  const draft = path.join(DRAFTS_DIR, slug + '.md');
+  if (fs.existsSync(draft)) return { file: draft, isDraft: true };
+  return null;
+}
+
+function slugExists(slug) {
+  return !!resolvePostFile(slug);
 }
 
 function listPosts() {
-  const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md'));
-  return files
-    .map((f) => {
+  const result = [];
+  const sources = [[POSTS_DIR, false], [DRAFTS_DIR, true]];
+  for (const [dir, isDraft] of sources) {
+    if (!fs.existsSync(dir)) continue;
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
+    for (const f of files) {
       const slug = f.slice(0, -3);
-      const raw = fs.readFileSync(path.join(POSTS_DIR, f), 'utf8');
+      const raw = fs.readFileSync(path.join(dir, f), 'utf8');
       const { fmText } = splitFrontMatter(raw);
       const fm = parseFrontMatter(fmText);
-      return {
+      result.push({
         slug,
         title: fm.title || slug,
         date: fm.date || '',
         tags: toArray(fm.tags),
-        categories: toArray(fm.categories)
-      };
-    })
-    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        categories: toArray(fm.categories),
+        private: isDraft
+      });
+    }
+  }
+  return result.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
 
 function readPost(slug) {
-  const raw = fs.readFileSync(postFile(slug), 'utf8');
+  const r = resolvePostFile(slug);
+  if (!r) throw new Error('文章不存在');
+  const raw = fs.readFileSync(r.file, 'utf8');
   const { fmText, body } = splitFrontMatter(raw);
   const fm = parseFrontMatter(fmText);
   return {
@@ -139,16 +163,55 @@ function readPost(slug) {
     date: fm.date || '',
     tags: toArray(fm.tags),
     categories: toArray(fm.categories),
-    content: body
+    content: body,
+    private: r.isDraft
   };
 }
 
+// 写回时按 post.private 决定目标目录；若跨目录则移动（写新、删旧）
 function writePost(slug, post) {
-  fs.writeFileSync(postFile(slug), buildFileContent(post), 'utf8');
+  const isDraft = !!post.private;
+  const targetDir = isDraft ? DRAFTS_DIR : POSTS_DIR;
+  const otherDir = isDraft ? POSTS_DIR : DRAFTS_DIR;
+  const otherFile = path.join(otherDir, slug + '.md');
+  ensureDraftsDir();
+  fs.writeFileSync(path.join(targetDir, slug + '.md'), buildFileContent(post), 'utf8');
+  if (fs.existsSync(otherFile)) fs.unlinkSync(otherFile);
 }
 
 function deletePost(slug) {
-  fs.unlinkSync(postFile(slug));
+  const r = resolvePostFile(slug);
+  if (!r) throw new Error('文章不存在');
+  fs.unlinkSync(r.file);
+}
+
+// 上传本地 Markdown：解析 front-matter（若有），自动生成 slug/标题/日期
+function uploadPost(body) {
+  const content = String(body.content || '');
+  const { fmText, body: rawBody } = splitFrontMatter(content);
+  const fm = parseFrontMatter(fmText);
+  const baseName = String(body.filename || '').replace(/\.(md|markdown)$/i, '');
+  let slug = sanitizeSlug(baseName) || null;
+  if (!slug) {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    slug = `post-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  }
+  if (slugExists(slug)) {
+    let i = 2;
+    while (slugExists(`${slug}-${i}`)) i++;
+    slug = `${slug}-${i}`;
+  }
+  const post = {
+    title: fm.title || baseName || '未命名文章',
+    date: fm.date || nowLocal(),
+    tags: toArray(fm.tags),
+    categories: toArray(fm.categories),
+    content: rawBody,
+    private: !!body.private
+  };
+  writePost(slug, post);
+  return { slug, private: !!body.private, title: post.title };
 }
 
 // ---------- 调用 hexo ----------
@@ -241,12 +304,20 @@ const server = http.createServer(async (req, res) => {
         const pad = (n) => String(n).padStart(2, '0');
         slug = `post-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
       }
-      if (fs.existsSync(postFile(slug))) {
+      if (slugExists(slug)) {
         sendJson(res, 409, { error: `文件名 ${slug} 已存在，请换一个` });
         return;
       }
       writePost(slug, post);
-      sendJson(res, 201, { slug });
+      sendJson(res, 201, { slug, private: !!post.private });
+      return;
+    }
+
+    // 上传本地 Markdown
+    if (method === 'POST' && p === '/api/posts/upload') {
+      const body = await readBody(req);
+      const created = uploadPost(body);
+      sendJson(res, 201, created);
       return;
     }
 
@@ -254,7 +325,7 @@ const server = http.createServer(async (req, res) => {
     const m = p.match(/^\/api\/posts\/([^/]+)$/);
     if (m) {
       const slug = sanitizeSlug(m[1]);
-      if (!slug || !fs.existsSync(postFile(slug))) {
+      if (!slug || !resolvePostFile(slug)) {
         sendJson(res, 404, { error: '文章不存在' });
         return;
       }

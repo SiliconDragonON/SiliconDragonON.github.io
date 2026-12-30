@@ -183,3 +183,38 @@ body {
   .layout { grid-template-columns: 1fr; }
   .row { grid-template-columns: 1fr; }
 }
+
+/* ===== 新增控件样式 ===== */
+.head-actions { display: flex; gap: 8px; align-items: center; }
+
+.inline-group { display: flex; gap: 8px; align-items: center; }
+.inline-group input { flex: 1; }
+.inline-group .btn { flex-shrink: 0; }
+
+.badge-private {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #fff;
+  background: #f0a020;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+.post-item.is-private .post-title { color: #a05a00; }
+
+.field label.check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.field label.check-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.private-field { margin-bottom: 4px; }

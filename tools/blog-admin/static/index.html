@@ -22,8 +22,12 @@
     <aside class="sidebar">
       <div class="sidebar-head">
         <h2>文章列表</h2>
-        <button id="btn-new" class="btn btn-primary btn-sm">＋ 新建</button>
+        <div class="head-actions">
+          <button id="btn-upload" class="btn btn-sm" title="上传本地 Markdown 文件">📤 上传</button>
+          <button id="btn-new" class="btn btn-primary btn-sm">＋ 新建</button>
+        </div>
       </div>
+      <input type="file" id="file-input" accept=".md,.markdown,text/markdown,text/plain" style="display:none">
       <ul id="post-list" class="post-list"></ul>
     </aside>
 
@@ -50,11 +54,21 @@
         </div>
         <div class="field">
           <label>标签（逗号分隔）</label>
-          <input id="f-tags" type="text" placeholder="单片机, C">
+          <div class="inline-group">
+            <input id="f-tags" type="text" placeholder="单片机, C" list="tags-list">
+            <button type="button" id="btn-autotag" class="btn btn-sm" title="根据标题和正文自动识别标签">✨ 自动标签</button>
+          </div>
+          <datalist id="tags-list"></datalist>
         </div>
         <div class="field">
           <label>正文（Markdown）</label>
           <textarea id="f-content" rows="18" placeholder="Markdown 正文..."></textarea>
+        </div>
+        <div class="field private-field">
+          <label class="check-label">
+            <input type="checkbox" id="f-private">
+            🔒 私密（仅本机可见，不发布到网站）
+          </label>
         </div>
         <div class="editor-actions">
           <button type="submit" class="btn btn-primary" id="btn-save">💾 保存</button>
